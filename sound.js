@@ -9,8 +9,8 @@
 (() => {
   const COBOT = {
     layers: [
-      { wave: "sine", f: [320, 980], detune: [0, 4], vol: 0.02, curve: 1.8, vib: { rate: 5, depth: 6 } },
-      { wave: "triangle", f: [640, 1960], detune: [0], vol: 0.006, curve: 2.2 },
+      { wave: "sine", f: [200, 600], detune: [0, 4], vol: 0.02, curve: 1.8, vib: { rate: 5, depth: 6 } },
+      { wave: "triangle", f: [400, 1200], detune: [0], vol: 0.006, curve: 2.2 },
     ],
     tick: [["blip", "sine", 2200, 2200, 0.02, 0.015]],
     click: [["blip", "sine", 880, 660, 0.05, 0.05]],
