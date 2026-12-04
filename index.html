@@ -20,7 +20,7 @@
       :root[data-theme="light"] .veil { opacity: 0; }
       html, body { transition: background-color 450ms ease, color 450ms ease; }
       .veil { transition: opacity 450ms ease; }
-      /* Section labels in Instrument Serif italic (self-hosted, OFL: vendor/fonts/InstrumentSerif-OFL.txt) */
+      /* Instrument Serif italic (self-hosted, OFL: vendor/fonts/InstrumentSerif-OFL.txt). Section headings no longer use it: they match the name (owner's choice, decision D19). */
       @font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url("vendor/fonts/instrument-serif-italic-latin.woff2") format("woff2"); }
       :root { --glide: cubic-bezier(0.22, 1, 0.36, 1); --shift: 0px; --sheet-left: 50vw; }
       .arm-layer.away { opacity: 0; transition: opacity 500ms ease; }
@@ -106,7 +106,7 @@
       .recs button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
       .rec-done { margin: 10px 0 0; font-size: 14px; color: var(--muted); min-height: 1px; }
       .rec-done:empty { margin: 0; }
-      .block h2 { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; font-size: 31px; letter-spacing: -0.01em; line-height: 1.1; color: var(--ink); margin: 0 0 14px; display: flex; justify-content: space-between; align-items: baseline; }
+      .block h2 { font-weight: 600; font-size: 26px; letter-spacing: -0.03em; line-height: 1.2; color: var(--ink); margin: 0 0 14px; display: flex; justify-content: space-between; align-items: baseline; }
       .rows { list-style: none; margin: 0; padding: 0; }
       .row { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 3px 16px; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--faint); cursor: pointer; transition: scale 160ms ease; }
       .row .t { font-size: 16px; font-weight: 500; color: var(--ink); transition: color 200ms ease; }
@@ -158,12 +158,12 @@
       .cards li:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 14px); justify-self: center; }   /* one alone in the last row sits in the middle */
       @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } .cards li:last-child:nth-child(odd) { width: auto; justify-self: stretch; } }
       /* ---------- Thumbnails ---------- */
-      /* SlideTrainer: its real screenshots, one after another */
-      .th-slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; opacity: 0; animation: slide 16s linear infinite; }
-      @keyframes slide { 0% { opacity: 0; scale: 1; } 3% { opacity: 1; } 25% { opacity: 1; } 28% { opacity: 0; scale: 1.05; } 100% { opacity: 0; scale: 1.05; } }
+      /* SlideTrainer: the <st-demo> loop from st-demo.js */
+      /* A real screen recording as the thumbnail (grant writer) */
+      .th-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
 
-      /* Digital staining: a line sweeps across and the grey tissue comes up in colour */
-      .th-stain svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      /* Digital staining: a line sweeps across real unstained tissue and the model's stain comes up (real model output) */
+      .th-stain img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
       .th-stain .after { position: absolute; inset: 0; clip-path: inset(0 90% 0 0); animation: stain 6.5s ease-in-out infinite alternate; }
       .th-stain .bar { position: absolute; top: 0; bottom: 0; left: 10%; width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14); animation: bar 6.5s ease-in-out infinite alternate; }
       @keyframes stain { to { clip-path: inset(0 10% 0 0); } }
@@ -203,19 +203,10 @@
       @keyframes mark { 0% { transform: scaleX(0); opacity: 1; } 10% { transform: scaleX(1); } 78% { transform: scaleX(1); opacity: 1; } 86%, 100% { transform: scaleX(1); opacity: 0; } }
       @keyframes note { 0%, 8% { opacity: 0; translate: 0.8em 0; } 16% { opacity: 1; translate: 0 0; } 78% { opacity: 1; translate: 0 0; } 86%, 100% { opacity: 0; translate: 0 0; } }
 
-      /* RecognEyes: the glasses find a face and say who it is */
-      .th-face svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-      .th-face .lock { transform-box: fill-box; transform-origin: center; animation: lock 6s var(--glide) infinite both; }
-      .th-face .name { animation: name 6s ease infinite both; }
-      .th-face .wave rect { transform-box: fill-box; transform-origin: center; animation: wave 0.9s ease-in-out infinite alternate; }
-      .th-face .wave rect:nth-child(2) { animation-delay: -0.3s; } .th-face .wave rect:nth-child(3) { animation-delay: -0.6s; }
-      @keyframes lock { 0% { transform: scale(1.9); opacity: 0; } 10% { opacity: 1; } 34% { transform: scale(1); } 88% { transform: scale(1); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
-      @keyframes name { 0%, 38% { opacity: 0; translate: 0 4px; } 46% { opacity: 1; translate: 0 0; } 88% { opacity: 1; } 100% { opacity: 0; } }
-      @keyframes wave { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
+      /* RecognEyes: the <recog-demo> loop from recog-demo.js */
 
       @media (prefers-reduced-motion: reduce) {
         .thumb *, .thumb *::before { animation-play-state: paused !important; }
-        .th-slides img:first-child { opacity: 1; }
       }
       .block .sub-line { font-size: 16px; line-height: 1.6; color: var(--ink); margin: 0 0 16px; }
       .block .year { margin-top: 4px; }
@@ -263,15 +254,16 @@
       /* The project page the arm brings in */
       .sheet { position: fixed; top: 16px; bottom: 16px; right: 16px; left: var(--sheet-left); z-index: 3; border-radius: 22px; background: var(--sheet, #141312); box-shadow: var(--sheet-shadow, 0 40px 120px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05)); transition: background-color 450ms ease; transform: translateX(110vw); visibility: hidden; }
       .sheet.live { visibility: visible; }
-      .sheet-inner { height: 100%; overflow: auto; overscroll-behavior: contain; padding: 52px clamp(28px, 4vw, 64px) 80px; border-radius: inherit; }
+      .sheet-inner { height: 100%; overflow: auto; overscroll-behavior: contain; padding: clamp(28px, 4vw, 64px) clamp(28px, 4vw, 64px) 80px; border-radius: inherit; container-type: inline-size; }
       .sheet .close { all: unset; position: absolute; top: 18px; right: 20px; font-size: 13px; color: var(--muted); cursor: pointer; padding: 6px 8px; border-radius: 8px; z-index: 1; }
       .sheet .close:hover { color: var(--ink); }
       .sheet .close:focus-visible { outline: 2px solid var(--ink); }
       .page { max-width: 720px; transition: opacity 180ms ease, translate 260ms var(--glide); }
       .page.out { opacity: 0; translate: 0 6px; }
+      #page { gap: 0; padding-top: calc(20px + max(0px, (100cqw - 640px) / 2)); }   /* style.css puts 40px between everything in a .page and a tall space above it; here the space above the title matches the space to its left: the sheet's padding, plus the page's own 20px, plus whatever centring adds */
       .page h1 { font-size: clamp(30px, 3vw, 42px); letter-spacing: -0.032em; line-height: 1.05; margin: 0 0 10px; }
       .page .sub { font-size: 17px; color: var(--muted); margin: 0 0 32px; max-width: 34em; }
-      .page p { font-size: 16px; line-height: 1.65; color: var(--ink); max-width: 36em; margin: 0 0 16px; }
+      .page p { font-size: 16px; line-height: 1.65; color: var(--ink); max-width: 36em; margin: 0 0 22px; }
       .page a { color: var(--ink); text-decoration-color: var(--faint); text-underline-offset: 0.18em; }
       .page figure { margin: 0 0 28px; }
       .page .shot { border-radius: 16px; overflow: hidden; background: var(--bubble); }
@@ -317,20 +309,20 @@
       <div class="intro in" style="--i: 1">
         <p>Hi, I'm Ruslan. I'm from Toronto 🍁 and I work at <a href="https://tactus.ai" target="_blank" rel="noopener noreferrer" data-arm data-arm-anchor="right">Tactus AI</a> in San Diego, where we're building humanoid robots<svg class="bot" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="1.5" x2="12" y2="6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /><circle class="light" cx="12" cy="2" r="1.9" /><rect x="3" y="6" width="18" height="15" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.8" /><circle class="eye" cx="8.6" cy="13.3" r="2.1" fill="currentColor" /><circle class="eye" cx="15.4" cy="13.3" r="2.1" fill="currentColor" /><line x1="9.5" y1="17.6" x2="14.5" y2="17.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg> for labs.</p>
         <p>My fascination with AI and tech really started in a biology lab. I spent three years as a research associate in the Natale Lab, studying how cannabinoids affect the placenta, and a lot of that work was slow, tedious quantification. I started training models to do it for me, and that's what got me hooked.</p>
-        <p>Outside of work I'm usually building something. It's a fun way to learn.</p>
+        <p>Outside of work I'm usually building something for fun.</p>
       </div>
 
       <section class="block in" style="--i: 3" aria-label="Projects">
         <h2>Projects</h2>
         <!-- Same-size tiles, two across; a project alone in the last row is centred (owner's choice, decision D5).
-             Only SlideTrainer's picture is real. Thumbnails marked data-standin are drawn stand-ins for Ruslan's own
+             SlideTrainer's thumbnail is its drawn demo loop (st-demo.js). Thumbnails marked data-standin are drawn stand-ins for Ruslan's own
              screen recordings: they show on this Mac's preview only and are taken off the live site (script below). -->
         <ul class="cards">
-          <li><button class="card" type="button" data-key="slidetrainer" aria-controls="sheet" data-arm data-arm-anchor="right"><span class="plate"><span class="thumb th-slides"><img src="images/work/slidetrainer-review.jpg" alt="" style="animation-delay:0s" /><img src="images/work/slidetrainer-annotate.jpg" alt="" style="animation-delay:-12s" /><img src="images/work/slidetrainer-studies.jpg" alt="" style="animation-delay:-8s" /><img src="images/work/slidetrainer-results.jpg" alt="" style="animation-delay:-4s" /></span></span><span class="cap"><span class="t">SlideTrainer</span><span class="d">Building now</span><span class="n">Lets scientists who can't code train their own AI.</span></span></button></li>
-          <li><button class="card" type="button" data-key="staining" aria-controls="sheet" data-arm data-arm-anchor="right"><span class="plate"><span class="thumb th-stain" data-standin></span></span><span class="cap"><span class="t">Digital staining</span><span class="d">Building now</span><span class="n">Open-source digital staining models for academic labs with limited funding.</span></span></button></li>
-          <li><button class="card" type="button" data-key="workspace" aria-controls="sheet" data-arm data-arm-anchor="right"><span class="plate"><span class="thumb th-work" data-standin><span class="mock"><span class="win"><span class="nav"><span class="sk" style="width:70%"></span><span class="sk" style="width:85%"></span><span class="sk" style="width:55%"></span><span class="sk" style="width:75%"></span></span><span class="main"><span class="ag" style="--d:0s"><i class="dot"></i><span class="sk" style="width:62%"></span><span class="st"><span class="a">Working</span><span class="b">Ready to review</span></span><span class="track"><i></i></span></span><span class="ag" style="--d:1.6s"><i class="dot"></i><span class="sk" style="width:48%"></span><span class="st"><span class="a">Working</span><span class="b">Ready to review</span></span><span class="track"><i></i></span></span><span class="ag" style="--d:3.2s"><i class="dot"></i><span class="sk" style="width:70%"></span><span class="st"><span class="a">Working</span><span class="b">Ready to review</span></span><span class="track"><i></i></span></span></span></span></span></span></span><span class="cap"><span class="t">AI-Native Workspace</span><span class="d">Building now</span><span class="n">A desktop workspace for directing many AI agents across my projects.</span></span></button></li>
-          <li><button class="card" type="button" data-key="grants" aria-controls="sheet" data-arm data-arm-anchor="right"><span class="plate"><span class="thumb th-grant" data-standin><span class="mock"><span class="paper"><span class="sk h"></span><span class="sk" style="width:92%"></span><span class="sk" style="width:100%"></span><span class="sk hl" style="width:78%;--d:0.4s"></span><span class="sk" style="width:96%"></span><span class="sk" style="width:88%"></span><span class="sk hl" style="width:64%;--d:2.2s"></span><span class="sk" style="width:100%"></span><span class="sk" style="width:94%"></span><span class="sk hl" style="width:70%;--d:4s"></span><span class="sk" style="width:98%"></span><span class="sk" style="width:90%"></span></span><span class="cmt" style="--y:24%;--d:0.4s"><span class="sk" style="width:90%"></span><span class="sk" style="width:60%"></span></span><span class="cmt" style="--y:44%;--d:2.2s"><span class="sk" style="width:90%"></span><span class="sk" style="width:60%"></span></span><span class="cmt" style="--y:64%;--d:4s"><span class="sk" style="width:90%"></span><span class="sk" style="width:60%"></span></span></span></span></span><span class="cap"><span class="t">AI grant writer</span><span class="d">Building now</span><span class="n">Edits grant proposals based on expert critique.</span></span></button></li>
-          <li><button class="card" type="button" data-key="recogneyes" aria-controls="sheet" data-arm data-arm-anchor="right"><span class="plate"><span class="thumb th-face" data-standin><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#e7eaf0"/><path d="M88 200C88 152 122 138 160 138s72 14 72 62z" fill="#c5cbd7"/><circle cx="160" cy="96" r="31" fill="#c5cbd7"/><g class="lock" fill="none" stroke="#18181a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M116 66V52h14M190 52h14v14M204 126v14h-14M130 140h-14v-14"/></g><g class="name"><rect x="101" y="14" width="118" height="26" rx="13" fill="#18181a"/><g class="wave" fill="#fff"><rect x="114" y="21" width="2.4" height="12" rx="1.2"/><rect x="119" y="21" width="2.4" height="12" rx="1.2"/><rect x="124" y="21" width="2.4" height="12" rx="1.2"/></g><text x="134" y="31.4" fill="#fff" font-size="11.5" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, Inter, sans-serif">“This is Maya”</text></g></svg></span></span><span class="cap"><span class="t">RecognEyes</span><span class="d">2025</span><span class="n">Smart glasses that recognize faces for people with face blindness.</span></span></button></li>
+          <li><button class="card" type="button" data-key="slidetrainer" aria-controls="sheet" data-arm data-arm-anchor="right"><span class="plate"><span class="thumb"><st-demo></st-demo></span></span><span class="cap"><span class="t">SlideTrainer</span><span class="d">Building now</span><span class="n">AI for labs that don't have an AI person.</span></span></button></li>
+          <li><button class="card" type="button" data-key="staining" aria-controls="sheet" data-arm data-arm-anchor="right"><span class="plate"><span class="thumb th-stain"><img src="images/work/stain/tile-input.jpg" alt="" /><span class="after"><img src="images/work/stain/tile-model.jpg" alt="" /></span><i class="bar"></i></span></span><span class="cap"><span class="t">Digital staining</span><span class="d">Building now</span><span class="n">Open-source digital staining models for academic labs with limited funding.</span></span></button></li>
+          <li><button class="card" type="button" data-key="grants" aria-controls="sheet" data-arm data-arm-anchor="right"><span class="plate"><span class="thumb"><grant-demo></grant-demo></span></span><span class="cap"><span class="t">AI grant writer</span><span class="d">Building now</span><span class="n">Checks grants and papers against an expert's writing guide.</span></span></button></li>
+          <li><button class="card" type="button" data-key="workspace" aria-controls="sheet" data-arm data-arm-anchor="right"><span class="plate"><span class="thumb"><brass-demo></brass-demo></span></span><span class="cap"><span class="t">Brass</span><span class="d">Building now</span><span class="n">A command center for my AI agents, goals and plans.</span></span></button></li>
+          <li><button class="card" type="button" data-key="recogneyes" aria-controls="sheet" data-arm data-arm-anchor="right"><span class="plate"><span class="thumb"><recog-demo></recog-demo></span></span><span class="cap"><span class="t">RecognEyes</span><span class="d">2025</span><span class="n">Smart glasses that tell you who you're looking at, for people with face blindness.</span></span></button></li>
         </ul>
       </section>
 
@@ -408,37 +400,40 @@
     <!-- The project pages. Gold text and dashed boxes are placeholders for Ruslan's own words and photos. -->
     <template id="p-slidetrainer">
       <h1>SlideTrainer</h1>
-      <p class="sub">Lets scientists who can't code train their own AI. Two labs use it for real studies.</p>
-      <figure class="shot"><img src="images/work/slidetrainer-review.jpg" alt="SlideTrainer showing a model's outlines over a tissue slide, ready to review" /></figure>
-      <p>Training a model usually takes someone who can code. So I built a desktop app where people label their own images, train a model and measure a whole study, all on their own computer.</p>
-      <figure class="shot"><img src="images/work/slidetrainer-studies.jpg" alt="SlideTrainer's studies page" /></figure>
+      <p class="sub">AI for labs that don't have an AI person. Two labs use it for their studies.</p>
+      <figure><st-compare></st-compare></figure>
+      <p>Most academic labs run on tight grants and don't have a programmer on the team. So the slowest part of the job, measuring what's in hundreds of microscope images, still gets done by hand.</p>
+      <p>SlideTrainer fixes that. You drop in your images, say what you want to measure, and it gives you back the graphs and stats. If no model knows your tissue yet, you teach one by outlining a few examples. No code needed.</p>
+      <p>Two labs use it right now. If you're part of a lab, or know someone in one, that wants AI tools without the high costs, please <a href="mailto:rus.amruddin192@gmail.com">contact me</a>.</p>
     </template>
     <template id="p-staining">
       <h1>Digital staining</h1>
       <p class="sub">Open-source digital staining models for academic labs with limited funding and resources. I'm building it now.</p>
-      <div class="shot slot"><span>Screenshot 1</span></div>
-      <p class="todo">[what it stains, how it works and where it's at, in your words]</p>
-      <div class="two"><div class="shot slot"><span>Screenshot 2</span></div><div class="shot slot"><span>Screenshot 3</span></div></div>
+      <figure><stain-compare></stain-compare></figure>
+      <p>Staining is one of the most routine things a biology lab does, and it adds up: reagents, a technician's time, and a slice of tissue you can't get back. For a lab with limited funding, every extra stain costs something.</p>
+      <p>I'm training models that do it digitally, using freely available data online. You scan the bare, unstained slide, and the model paints on H&amp;E, the standard pink and purple stain. No chemicals, and the tissue is still there for whatever you need it for next.</p>
     </template>
     <template id="p-workspace">
-      <h1>AI-Native Workspace</h1>
-      <p class="sub">A desktop workspace for directing many AI agents across my projects. I'm building it now.</p>
-      <div class="shot slot"><span>Screenshot 1</span></div>
-      <p class="todo">[why you're building it and what it does, in your words]</p>
-      <div class="two"><div class="shot slot"><span>Screenshot 2</span></div><div class="shot slot"><span>Screenshot 3</span></div></div>
+      <h1>Brass</h1>
+      <p class="sub">A command center for my AI agents and everything I'm trying to get done. I'm building it now.</p>
+      <figure><brass-pick></brass-pick></figure>
+      <p>I have a lot of independent projects going at once, and AI agents working on most of them. Chat windows and terminals weren't made for that. They show you one conversation at a time and nothing of the bigger picture.</p>
+      <p>Brass starts from the bigger picture. I lay out my goals, and each one branches into its projects and plans, so everything I'm working toward is in one view. From there I set up a new plan, turn it into work, and agents carry it out while I keep control of all of it. It takes me from an idea to something finished without leaving the app.</p>
+      <p>I use it every day. This website was built in it.</p>
     </template>
     <template id="p-grants">
       <h1>AI grant writer</h1>
-      <p class="sub">Edits grant proposals based on expert critique. I'm building it now.</p>
-      <div class="shot slot"><span>Screenshot 1</span></div>
-      <p>A review tool that checks grants and manuscripts against an expert's writing guidelines, built under contract with Kingston Health Sciences Centre. It combines rule-based checks with AI review (Python, FastAPI and the Claude API), and it's also used to teach resident researchers how to write strong papers and grants.</p>
-      <div class="two"><div class="shot slot"><span>Screenshot 2</span></div><div class="shot slot"><span>Screenshot 3</span></div></div>
+      <p class="sub">Checks grants and papers against an expert's writing guide. I'm building it now.</p>
+      <figure class="shot" style="box-shadow: 0 0 0 1px var(--faint)"><img src="images/work/grants/check.jpg" alt="The grant tool: a Specific Aims paragraph that ends with a broad claim, and beside it the guide's tip that aims should end with the outcomes you expect, with a suggested rewording" /></figure>
+      <p>Writing a grant that gets funded is a skill, and most researchers learn it the slow way, with a senior person marking up draft after draft. There's never enough of that person's time to go around.</p>
+      <p>This tool does the first pass for them. A senior researcher's writing guide is built into it, so as you write it points out where your draft goes against the guide and offers a fix you can take or leave. I'm building it under contract with Kingston Health Sciences Centre, where it's also used to teach resident researchers how to write strong papers and grants.</p>
     </template>
     <template id="p-recogneyes">
       <h1>RecognEyes</h1>
-      <p class="sub">Smart glasses that recognize faces for people with face blindness (prosopagnosia). Published at CUCAI 2025.</p>
+      <p class="sub">Smart glasses that tell you who you're looking at, for people with face blindness. Published at CUCAI 2025.</p>
+      <p>People with face blindness (prosopagnosia) can't recognize faces, even those of people they know well. They get by on voices and hairstyles, which makes something as ordinary as a party or a meeting stressful.</p>
+      <p>RecognEyes does the recognizing for them. A small camera in the glasses spots the face in front of you, your phone matches it against the people you've added, and an earpiece quietly tells you who it is. In our tests it was right more than 99% of the time, and it all stays on your own devices.</p>
       <figure class="shot diagram"><img src="images/work/recogneyes-system.jpg" alt="How RecognEyes works: the glasses' camera finds and crops a face, a phone or laptop matches it against people you know, and the answer is spoken into an earpiece" /></figure>
-      <p>The glasses identify the person in front of you and say their name through an earpiece. Faces are detected on the glasses themselves (OpenCV on a Raspberry Pi), and recognition (TensorFlow) is over 99% accurate.</p>
       <p class="cite">Built with the QMIND AI Design Team, 2024–2025 · Published at the Canadian Undergraduate Conference on Artificial Intelligence (CUCAI 2025), pages 194–199 · <a href="https://drive.google.com/file/d/1Ov-0nKdaizbdKaXh8qTzVd0fzU6_8gG1/view" target="_blank" rel="noopener noreferrer">Read the paper ↗</a></p>
     </template>
 
@@ -452,6 +447,12 @@
         ul.querySelectorAll("li").forEach((li) => { li.addEventListener("pointerenter", (e) => { if (e.pointerType !== "touch" && li.querySelector("button.card")) go(li); }); li.addEventListener("focusin", () => { if (li.querySelector("button.card:focus-visible")) go(li); }); li.addEventListener("pointerleave", stop); li.addEventListener("focusout", stop); });
       })();
     </script>
+    <script>if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll(".th-video video").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); });</script>
+    <script src="st-demo.js"></script>
+    <script src="brass-demo.js"></script>
+    <script src="stain-demo.js"></script>
+    <script src="grant-demo.js"></script>
+    <script src="recog-demo.js"></script>
     <script src="sound.js"></script>
     <script src="main.js"></script>
     <script src="site.js"></script>
@@ -471,20 +472,6 @@
             }
           }
         }
-        /* Tissue for the staining thumbnail: the same cells drawn twice, grey and stained. */
-        function tissue(c) {
-          let s = 7, out = `<rect width="320" height="200" fill="${c.bg}"/>`;
-          const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
-          for (let y = 0; y < 11; y++) for (let x = 0; x < 18; x++) {
-            const cx = x * 19 + (y % 2) * 9 + r() * 9 - 4, cy = y * 20 + r() * 9 - 2, a = r() * 180, rx = 7 + r() * 4, ry = 6 + r() * 3, n = 2.4 + r() * 1.8, gap = r() < 0.13;
-            if (gap) { out += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${c.gap}" transform="rotate(${a} ${cx} ${cy})"/>`; continue; }
-            out += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${c.cell}" stroke="${c.edge}" stroke-width="0.8" transform="rotate(${a} ${cx} ${cy})"/><circle cx="${cx + r() * 3 - 1.5}" cy="${cy + r() * 3 - 1.5}" r="${n}" fill="${c.nuc}"/>`;
-          }
-          return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${out}</svg>`;
-        }
-        const grey = tissue({ bg: "#dfdfe3", cell: "#e9e9ec", edge: "#d2d2d7", nuc: "#c3c3ca", gap: "#f1f1f3" });
-        const pink = tissue({ bg: "#eeb9d0", cell: "#f6d3e2", edge: "#e59fbe", nuc: "#5a3d8f", gap: "#fdf4f8" });
-        document.querySelectorAll(".th-stain").forEach((el) => (el.innerHTML = `${grey}<span class="after">${pink}</span><i class="bar"></i>`));
 
         const stage = document.getElementById("stage"), root = document.documentElement, col = document.getElementById("col"), sheet = document.getElementById("sheet"), page = document.getElementById("page");
         const rows = [...document.querySelectorAll(".card[data-key]")], keys = rows.map((r) => r.dataset.key);
